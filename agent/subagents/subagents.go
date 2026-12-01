@@ -16,17 +16,17 @@ type Manager interface {
 }
 
 type subagentManager struct {
-	log               models.Logger
-	agentId           string
+	log models.Logger
+	// agentId           string
 	subagents         map[string]models.Agent
 	submodelProviders map[string]SubmodelResolver
 	submodelHashes    map[string]string
 }
 
-func NewManager(agentId string, logger models.Logger) *subagentManager {
+func NewManager( /*agentId string, */ logger models.Logger) *subagentManager {
 	return &subagentManager{
-		log:               logger,
-		agentId:           agentId,
+		log: logger,
+		// agentId:           agentId,
 		subagents:         make(map[string]models.Agent),
 		submodelProviders: make(map[string]SubmodelResolver),
 		submodelHashes:    make(map[string]string),
@@ -36,7 +36,7 @@ func NewManager(agentId string, logger models.Logger) *subagentManager {
 func (m *subagentManager) RegisterSubagent(name string, subagent models.Agent, modelProvider SubmodelResolver) error {
 	m.subagents[name] = subagent
 	m.submodelProviders[name] = modelProvider
-	m.log.Debugf("Registered subagent '%s' for agent '%s'", name, m.agentId)
+	// m.log.Debugf("Registered subagent '%s' for agent '%s'", name, m.agentId)
 	return nil
 }
 

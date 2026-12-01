@@ -90,7 +90,7 @@ func NewAgent(ops ...Opt) Agent {
 				agent.log.Errorf("Failed to get current working directory: %v", err)
 				os.Exit(1)
 			}
-			basePath = filepath.Join(cwd, "data")
+			basePath = filepath.Join(cwd, ".data")
 		}
 		agent.store = storefs.NewFileSystemStore(agent.session, basePath)
 	}
@@ -113,9 +113,9 @@ func NewAgent(ops ...Opt) Agent {
 	// PROCESSOR
 	var processor runtime.Processor
 	if agent.agentProvider != nil {
-		processor = runtime.NewAgentProcessor(agent.session, agent.agentProvider, commander, agent.bus)
+		processor = runtime.NewAgentProcessor(agent.session, agent.agentProvider, commander, agent.bus, agent.store)
 	} else if agent.connectorProvider != nil {
-		processor = runtime.NewConnectorProcessor(agent.session, agent.connectorProvider, agent.bus)
+		processor = runtime.NewConnectorProcessor(agent.session, agent.connectorProvider, agent.bus, agent.store)
 	} else {
 		agent.log.Error("Missing provider for agent or connector")
 		os.Exit(1)

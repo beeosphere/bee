@@ -45,6 +45,7 @@ type AgentContext struct {
 	Log        Logger
 	Commands   Commander
 	Bus        BusClient
+	Store      Store
 }
 
 type Agent interface {

@@ -26,6 +26,7 @@ type ConnectorContext struct {
 	Manifest   *AgentManifest
 	Log        Logger
 	Channels   ChannelBus
+	Store      Store
 }
 
 type Connector interface {

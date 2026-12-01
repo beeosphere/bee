@@ -14,15 +14,17 @@ type AgentProcessor struct {
 	commander     models.Commander
 	agent         models.Agent
 	agentProvider models.AgentProvider
+	store         models.Store
 }
 
-func NewAgentProcessor(session *core.Session, provider models.AgentProvider, commander models.Commander, busClient models.BusClient) *AgentProcessor {
+func NewAgentProcessor(session *core.Session, provider models.AgentProvider, commander models.Commander, busClient models.BusClient, store models.Store) *AgentProcessor {
 	return &AgentProcessor{
 		session:       session,
 		log:           session.Log,
 		busClient:     busClient,
 		commander:     commander,
 		agentProvider: provider,
+		store:         store,
 	}
 }
 
@@ -47,6 +49,7 @@ func (p *AgentProcessor) ensureAgentInitialization() error {
 			Log:        p.log,
 			Bus:        p.busClient,
 			Commands:   p.commander,
+			Store:      p.store,
 		}
 		err := p.agent.Started(context)
 		if err != nil {

@@ -13,16 +13,18 @@ type ConnectorProcessor struct {
 	session           *core.Session
 	log               models.Logger
 	busClient         models.BusClient
+	store             models.Store
 	connectorProvider models.ConnectorProvider
 	connectors        map[string]models.Connector
 	channelBuses      map[string]*channelBus
 }
 
-func NewConnectorProcessor(session *core.Session, provider models.ConnectorProvider, busClient models.BusClient) *ConnectorProcessor {
+func NewConnectorProcessor(session *core.Session, provider models.ConnectorProvider, busClient models.BusClient, store models.Store) *ConnectorProcessor {
 	return &ConnectorProcessor{
 		session:           session,
 		log:               session.Log,
 		busClient:         busClient,
+		store:             store,
 		connectorProvider: provider,
 		connectors:        make(map[string]models.Connector),
 		channelBuses:      make(map[string]*channelBus),
@@ -116,6 +118,7 @@ func (p *ConnectorProcessor) createAndStartConnector(configId string, configHash
 		Manifest:   nil, // TODO: Provide manifest if needed
 		Log:        p.log,
 		Channels:   chBus,
+		Store:      p.store,
 	}
 
 	if err := chBus.reconcileSubscriptions(config.Channels); err != nil {
